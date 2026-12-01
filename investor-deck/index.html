@@ -1,4 +1,6 @@
-<title>Investor Presentation · Amplifier Health</title>
+<!doctype html>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
+<title>Investor Materials · Amplifier Health</title>
 <style>
   :root {
     --paper: #F0EAE0;
@@ -183,11 +185,24 @@
     h1.hero { font-size: 21pt; }
     .nav-btn { width: 38px; height: 38px; font-size: 16pt; }
   }
-</style>
 
+  .gate { max-width: 420px; margin: 60px auto; }
+  .gate input { width:100%; font-family:"Courier New",monospace; font-size:12pt; padding:12px 14px; border:2px solid var(--ink); background:#fff; color:var(--ink); margin:0 0 12px; }
+  .gate button, .btn { font-family:"Courier New",monospace; font-size:10pt; letter-spacing:.04em; text-transform:uppercase; color:var(--paper); background:var(--ink); border:none; padding:11px 18px; cursor:pointer; }
+  .gate button:hover, .btn:hover { background: var(--accent); }
+  .btn.alt { background:transparent; color:var(--ink); border:2px solid var(--ink); }
+  .btn.alt:hover { background:var(--accent-soft); }
+  #err { font-family:"Courier New",monospace; font-size:9pt; color:#9b1c1c; min-height:18px; margin:8px 0 0; }
+  .choices { display:grid; grid-template-columns:1fr 1fr; gap:20px; margin:0 0 28px; }
+  .choice { border:2px solid var(--rule); padding:20px; background:#fff; }
+  .choice h2 { font-family:Georgia,serif; font-size:16pt; margin:0 0 8px; color:var(--ink); }
+  .choice p { font-size:11pt; line-height:1.5; margin:0 0 16px; }
+  .choice .row { display:flex; gap:10px; flex-wrap:wrap; }
+  .hidden { display:none; }
+  @media (max-width:640px){ .choices{grid-template-columns:1fr;} }
+</style>
 <div class="wrap">
-  <div class="topbar">
-    <svg class="brandmark" id="Layer_1" xmlns="http://www.w3.org/2000/svg" version="1.1" viewBox="0 0 1023.3 279.4" fill="#000000">
+  <div class="topbar"><svg class="brandmark" id="Layer_1" xmlns="http://www.w3.org/2000/svg" version="1.1" viewBox="0 0 1023.3 279.4" fill="#000000">
   <path d="M298.9,181.5c0-2.2-1.8-4-4-4h-5.3c-4.3,0-6.5-2.8-6.5-8v-42c0-15.8-8.3-25.3-21.1-25.3s-18.3,6.4-21.8,17.7c-2.3-11.2-9.8-17.7-20.5-17.7s-17.3,5.7-21.1,15.9v-14.6h-22.3c-2.2,0-4,1.8-4,4s1.8,4,4,4h5.3c4.3,0,6.5,2.8,6.5,8v49.9c0,5.2-2.3,8.1-6.5,8.1h-11.3c-6.7,0-9.5-2.3-11.5-7.4l-37.5-101.2-8.8,5.2-31.7,93c-2.6,7.9-6.9,10.3-13.9,10.3h-1.2c-2.2,0-4,1.8-4,4h0c0,2.2,1.8,4,4,4h32.9c2.2,0,4-1.8,4-4s-1.8-4-4-4h-6.5c-5.7,0-6.5-4.3-5.2-8.4l7-21h44.8l7.5,21c1.8,4.9,0,8.4-4.6,8.4h-7.6c-2.2,0-4,1.8-4,4s1.8,4,4,4h72.7c2.2,0,4-1.8,4-4s-1.8-4-4-4h-1.6c-4.2,0-6.5-2.8-6.5-8v-31.4c0-18.2,6.6-27.4,18.7-27.4s13.1,6.7,13.1,17.4v41.4c0,5.2-2.3,8-6.4,8h-1.6c-2.2,0-4,1.8-4,4s1.8,4,4,4h26.3c2.2,0,4-1.8,4-4s-1.8-4-4-4h-1.6c-4.1,0-6.4-2.8-6.4-8v-31.4c0-18.2,6.6-27.4,18.7-27.4s13.1,6.7,13.1,17.4v41.4c0,5.2-2.3,8-6.5,8h-1.6c-2.2,0-4,1.8-4,4s1.8,4,4,4h30.4c2.2,0,4-1.8,4-4ZM136.6,142.5h-40.7l17.3-51.4c.7-1.8,1.1-3.3,2.5-3.3s1.8,1.6,2.5,3.3l18.5,51.4h0Z"></path>
   <path d="M343.8,102.1c-12.1,0-22.1,6.2-28.5,16.6v-15.3h-22.3c-2.2,0-4,1.8-4,4s1.8,4,4,4h5.3c4.3,0,6.5,2.8,6.5,8v82.1c0,5.3-2.3,8-6.5,8h-5.3c-2.2,0-4,1.8-4,4s1.8,4,4,4h35.5c2.2,0,4-1.8,4-4s-1.8-4-4-4h-6c-4.7,0-7.2-2.8-7.2-8v-31.3c6.2,10,16.4,16.6,28.5,16.6,19.6,0,37.8-18.9,37.8-42.2s-18.2-42.5-37.8-42.5ZM342.5,180.7c-14.9,0-27.2-14.1-27.2-36.1s12.3-36.5,27.2-36.5,25.2,14.8,25.2,36.3-10.3,36.3-25.2,36.3Z"></path>
   <path d="M552,177.5h-5.3c-4.3,0-6.5-2.8-6.5-8v-66h-52v-8c0-16.9,10-27.9,25.4-27.9s9.3,2.1,9.3,5.9-2.8,3.6-2.8,8.2,3.4,7.7,9,7.7,9.6-4.4,9.6-10.3c0-10.7-10.6-17.2-24.4-17.2-21.8,0-36.7,14.6-36.7,35.8v5.9h-11.9c-2.2,0-4,1.8-4,4s1.8,4,4,4h5.3c4.3,0,6.5,2.8,6.5,8v49.9c0,5.2-2.3,8.1-6.5,8.1h-9.3s-9,0-9,0c-4.2,0-6.5-2.8-6.5-8v-66h-22.3c-2.2,0-4,1.8-4,4s1.8,4,4,4h5.3c4.3,0,6.5,2.8,6.5,8v49.9c0,5.2-2.3,8-6.5,8h-9.3s-9,0-9,0c-4.3,0-6.5-2.8-6.5-8v-103.8h-22.3c-2.2,0-4,1.8-4,4s1.8,4,4,4h5.3c4.3,0,6.5,2.8,6.5,8v87.7c0,5.2-2.3,8-6.5,8h-5.3c-2.2,0-4,1.8-4,4h0c0,2.2,1.8,4,4,4h37.9s42.2,0,42.2,0h0s42.6,0,42.6,0c2.2,0,4-1.8,4-4s-1.8-4-4-4h-7.9c-5.7,0-8.7-2.8-8.7-8v-58h34.2c4.7,0,7.2,2.8,7.2,8v49.9c0,5.2-2.3,8-6.5,8h-5.3c-2.2,0-4,1.8-4,4s1.8,4,4,4h34.4c2.2,0,4-1.8,4-4s-1.8-4-4-4Z"></path>
@@ -201,43 +216,70 @@
   <path d="M826.2,96.8h41.4c5.6,0,10.1-4.5,10.1-10.2s-4.5-10.2-10.1-10.2h-41.4c-5.6,0-10.1,4.5-10.1,10.2s4.5,10.2,10.1,10.2Z"></path>
   <path d="M944.8,120.7h-.7c-.7,0-1.1-.3-1.1-1v-2.3h2c.8,0,1.3.4,1.2,1.4v1.6s0,0,0,0c0,1.2,1,1.7,2,1.7s2-.8,2-2.1v-1.3h-1.1v1.5c0,.3-.2.5-.4.5s-.4-.2-.5-.5l-.2-1.4c-.1-1.1-.6-1.6-1.9-1.8v-.2c1.7-.4,2.4-1.3,2.4-2.4s-1.4-2.5-3.3-2.5h-5.9v1.3h.8c.7,0,1,.3,1,1v5.5c0,.7-.4,1-1,1h-.8v1.3h5.5v-1.3ZM942.9,113h1.9c.9,0,1.5.7,1.5,1.6h0c0,1-.6,1.7-1.5,1.7h-1.9v-3.3Z"></path>
   <path d="M944.4,126.2c5.3,0,9.4-4.1,9.4-9.3s-4.1-9.3-9.4-9.3-9.4,4.1-9.4,9.3,4.1,9.3,9.4,9.3ZM944.4,108.7c4.5,0,8.1,3.5,8.1,8.2s-3.6,8.2-8.1,8.2-8.1-3.5-8.1-8.2,3.6-8.2,8.1-8.2Z"></path>
-</svg>
-    <span class="confidential">For Internal Sales Use</span>
+</svg><span class="confidential">Confidential &middot; Password Protected</span></div>
+
+  <div id="gate" class="gate">
+    <p class="eyebrow">Amplifier Health &middot; Investor Materials</p>
+    <h1 class="hero" style="font-size:22pt">Enter password to continue</h1>
+    <form id="form"><input id="pw" type="password" placeholder="Password" autocomplete="current-password" autofocus><button type="submit">Unlock</button><p id="err"></p></form>
   </div>
 
-  <p class="eyebrow">Amplifier Health &middot; Investor Presentation</p>
-  <h1 class="hero">Better health. One voice at a time.</h1>
-  <p class="lede">The full company presentation: the paradigm shift, the acoustic model, validated conditions,
-  and wellness metrics, in long form. Use the arrows (or the left/right keys) to click through, or download
-  the complete 39-page PDF.</p>
-
-  <div class="download-row">
-    <a class="download-link" href="Amplifier-Health-Investor-Presentation.pdf" target="_blank" rel="noopener">Download full deck (PDF) &#8599;</a>
-    <a class="back-link" href="../">&#8592; Back to asset index</a>
+  <div id="choose" class="hidden">
+    <p class="eyebrow">Amplifier Health &middot; Investor Materials</p>
+    <h1 class="hero">Choose a presentation.</h1>
+    <p class="lede">Two decks are available. View either one on this page, or download the full PDF.</p>
+    <div class="choices">
+      <div class="choice"><h2>Investor Presentation</h2><p>The full 39-page company presentation: the paradigm shift, the acoustic model, validated conditions, and wellness metrics.</p>
+        <div class="row"><button class="btn" data-view="investor" data-n="39">View</button><button class="btn alt" data-dl="investor" data-name="Amplifier-Health-Investor-Presentation.pdf">Download PDF</button></div></div>
+      <div class="choice"><h2>Product Deck</h2><p>The 16-slide product pitch: the thesis, the acoustic model, validated conditions, and wellness metrics.</p>
+        <div class="row"><button class="btn" data-view="product" data-n="16">View</button><button class="btn alt" data-dl="product" data-name="Amplifier-Health-Product-Deck.pdf">Download PDF</button></div></div>
+    </div>
   </div>
 
-  <hr class="rule" />
-
-  <div class="viewer">
-    <div class="stage" id="stage">
+  <div id="viewerwrap" class="hidden">
+    <div class="download-row">
+      <button class="btn alt" id="back">&#8592; Choose another deck</button>
+      <button class="btn" id="dl2">Download PDF</button>
+    </div>
+    <div class="viewer"><div class="stage" id="stage">
       <button class="nav-btn" id="prev-btn" aria-label="Previous slide">&#8249;</button>
-      <img id="slide-img" src="slides/slide-01.jpg" alt="Slide 1 of 39">
-      <button class="nav-btn" id="next-btn" aria-label="Next slide">&#8250;</button>
-    </div>
-    <div class="viewer-foot">
-      <span id="slide-counter">1 / 39</span>
-      <span class="hint">Use &#8592; / &#8594; or swipe to navigate</span>
-    </div>
+      <img id="slide-img" alt="Slide">
+      <button class="nav-btn" id="next-btn" aria-label="Next slide">&#8250;</button></div>
+      <div class="viewer-foot"><span id="slide-counter"></span><span class="hint">Use &#8592; / &#8594; or swipe to navigate</span></div></div>
   </div>
 
-  <footer class="page-footer">
-    <span>Amplifier Health &middot; Internal</span>
-    <span>assets.amplifierhealth.com/investor-deck</span>
-  </footer>
+  <footer class="page-footer"><span>Amplifier Health &middot; Confidential</span><span>assets.amplifierhealth.com/investor-deck</span></footer>
 </div>
-
+<script src="salt.js"></script>
 <script>
-  window.DECK_TOTAL_SLIDES = 39;
-  window.DECK_SLIDE_PREFIX = "slides/slide-";
+(function(){
+  var $=function(i){return document.getElementById(i)}, key=null, cur=null, slides=[], idx=0;
+  function b64(s){return Uint8Array.from(atob(s),function(c){return c.charCodeAt(0)})}
+  async function derive(pw){var m=await crypto.subtle.importKey('raw',new TextEncoder().encode(pw),'PBKDF2',false,['deriveKey']);
+    return crypto.subtle.deriveKey({name:'PBKDF2',salt:b64(window.DECK_SALT),iterations:250000,hash:'SHA-256'},m,{name:'AES-GCM',length:256},false,['decrypt'])}
+  async function get(path){var r=await fetch('enc/'+path); if(!r.ok) throw new Error('fetch'); var b=new Uint8Array(await r.arrayBuffer());
+    return crypto.subtle.decrypt({name:'AES-GCM',iv:b.slice(0,12)},key,b.slice(12))}
+  async function unlock(pw){var k=await derive(pw); key=k; try{await get('check.bin')}catch(e){key=null;throw e}
+    try{sessionStorage.setItem('ah_dk',pw)}catch(e){} $('gate').classList.add('hidden'); $('choose').classList.remove('hidden')}
+  $('form').addEventListener('submit',async function(e){e.preventDefault();$('err').textContent='';
+    try{await unlock($('pw').value)}catch(x){$('err').textContent='Incorrect password.';$('pw').select()}});
+  function pad(n){return n<10?'0'+n:''+n}
+  async function view(name,n){cur=name;$('choose').classList.add('hidden');$('viewerwrap').classList.remove('hidden');$('slide-counter').textContent='Loading…';
+    slides=await Promise.all(Array.from({length:n},function(_,i){return get(name+'/slide-'+pad(i+1)+'.jpg.bin').then(function(b){return URL.createObjectURL(new Blob([b],{type:'image/jpeg'}))})}));
+    show(0)}
+  function show(i){idx=Math.max(0,Math.min(slides.length-1,i));$('slide-img').src=slides[idx];$('slide-counter').textContent=(idx+1)+' / '+slides.length;
+    $('prev-btn').classList.toggle('is-disabled',idx===0);$('next-btn').classList.toggle('is-disabled',idx===slides.length-1)}
+  async function dl(name,fname){var b=await get(name+'.pdf.bin');var u=URL.createObjectURL(new Blob([b],{type:'application/pdf'}));
+    var a=document.createElement('a');a.href=u;a.download=fname;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u)},60000)}
+  var names={investor:'Amplifier-Health-Investor-Presentation.pdf',product:'Amplifier-Health-Product-Deck.pdf'};
+  document.querySelectorAll('[data-view]').forEach(function(b){b.addEventListener('click',function(){view(b.dataset.view,+b.dataset.n)})});
+  document.querySelectorAll('[data-dl]').forEach(function(b){b.addEventListener('click',function(){b.textContent='Preparing…';dl(b.dataset.dl,b.dataset.name).then(function(){b.textContent='Download PDF'})})});
+  $('dl2').addEventListener('click',function(){dl(cur,names[cur])});
+  $('back').addEventListener('click',function(){$('viewerwrap').classList.add('hidden');$('choose').classList.remove('hidden')});
+  $('prev-btn').addEventListener('click',function(){show(idx-1)});$('next-btn').addEventListener('click',function(){show(idx+1)});
+  document.addEventListener('keydown',function(e){if(!slides.length||$('viewerwrap').classList.contains('hidden'))return;if(e.key==='ArrowLeft')show(idx-1);if(e.key==='ArrowRight')show(idx+1)});
+  var tx=null;$('stage').addEventListener('touchstart',function(e){tx=e.changedTouches[0].clientX},{passive:true});
+  $('stage').addEventListener('touchend',function(e){if(tx===null)return;var d=e.changedTouches[0].clientX-tx;if(d>40)show(idx-1);else if(d<-40)show(idx+1);tx=null},{passive:true});
+  try{var s=sessionStorage.getItem('ah_dk'); if(s) unlock(s).catch(function(){})}catch(e){}
+})();
 </script>
-<script src="../deck-viewer.js"></script>
