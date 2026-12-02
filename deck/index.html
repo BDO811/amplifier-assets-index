@@ -183,6 +183,13 @@
     h1.hero { font-size: 21pt; }
     .nav-btn { width: 38px; height: 38px; font-size: 16pt; }
   }
+
+  .dl-form { display:none; max-width:420px; margin:0 0 28px; padding:20px; border:2px solid var(--rule); background:#fff; }
+  .dl-form.open { display:block; }
+  .dl-form input { width:100%; font-family:"Courier New",monospace; font-size:11pt; padding:10px 12px; border:2px solid var(--ink); background:#fff; color:var(--ink); margin:0 0 10px; }
+  .dl-form button { font-family:"Courier New",monospace; font-size:10pt; letter-spacing:.04em; text-transform:uppercase; color:var(--paper); background:var(--ink); border:none; padding:11px 18px; cursor:pointer; }
+  .dl-form button:hover { background: var(--accent); }
+  #dl-err { font-family:"Courier New",monospace; font-size:9pt; color:#9b1c1c; min-height:18px; margin:8px 0 0; }
 </style>
 
 <div class="wrap">
@@ -208,13 +215,21 @@
   <p class="eyebrow">Amplifier Health &middot; Product Deck</p>
   <h1 class="hero">Voice intelligence meets human intuition.</h1>
   <p class="lede">The full product pitch deck: the thesis, the acoustic model, validated conditions, and
-  wellness metrics. Use the arrows (or the left/right keys) to click through, or download the complete
-  16-page PDF.</p>
+  wellness metrics. Use the arrows (or the left/right keys) to click through, or request the complete
+  16-page PDF (name, email and password required).</p>
 
   <div class="download-row">
-    <a class="download-link" href="Amplifier-Health-Product-Deck.pdf" target="_blank" rel="noopener">Download full deck (PDF) &#8599;</a>
+    <button type="button" class="download-link" id="dl-open" style="border:none;cursor:pointer">Download full deck (PDF) &#8599;</button>
     <a class="back-link" href="../">&#8592; Back to asset index</a>
   </div>
+
+  <form class="dl-form" id="dl-form" autocomplete="on">
+    <input id="dl-name" type="text" placeholder="Full name" autocomplete="name" required>
+    <input id="dl-email" type="email" placeholder="Email" autocomplete="email" required>
+    <input id="dl-pw" type="password" placeholder="Password" autocomplete="off" required>
+    <button type="submit" id="dl-go">Download PDF</button>
+    <p id="dl-err"></p>
+  </form>
 
   <hr class="rule" />
 
@@ -236,6 +251,32 @@
   </footer>
 </div>
 
+<script src="../investor-deck/salt.js"></script>
+<script>
+(function(){
+  var $=function(i){return document.getElementById(i)};
+  $("dl-open").addEventListener("click",function(){$("dl-form").classList.add("open");$("dl-name").focus();});
+  function b64(s){return Uint8Array.from(atob(s),function(c){return c.charCodeAt(0)})}
+  async function derive(pw){var m=await crypto.subtle.importKey("raw",new TextEncoder().encode(pw),"PBKDF2",false,["deriveKey"]);
+    return crypto.subtle.deriveKey({name:"PBKDF2",salt:b64(window.DECK_SALT),iterations:250000,hash:"SHA-256"},m,{name:"AES-GCM",length:256},false,["decrypt"]);}
+  async function get(key,path){var r=await fetch("../investor-deck/enc/"+path);if(!r.ok)throw new Error("fetch");
+    var b=new Uint8Array(await r.arrayBuffer());return crypto.subtle.decrypt({name:"AES-GCM",iv:b.slice(0,12)},key,b.slice(12));}
+  $("dl-form").addEventListener("submit",async function(e){
+    e.preventDefault();$("dl-err").textContent="";
+    var name=$("dl-name").value.trim(),email=$("dl-email").value.trim();
+    if(!name||!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){$("dl-err").textContent="Enter your name and a valid email.";return;}
+    var btn=$("dl-go");btn.textContent="Preparing…";
+    try{
+      var key=await derive($("dl-pw").value);
+      await get(key,"check.bin");
+      var pdf=await get(key,"product.pdf.bin");
+      var a=document.createElement("a");a.href=URL.createObjectURL(new Blob([pdf],{type:"application/pdf"}));
+      a.download="Amplifier-Health-Product-Deck.pdf";document.body.appendChild(a);a.click();a.remove();
+    }catch(x){$("dl-err").textContent="Incorrect password.";$("dl-pw").select();}
+    btn.textContent="Download PDF";
+  });
+})();
+</script>
 <script>
   window.DECK_TOTAL_SLIDES = 16;
   window.DECK_SLIDE_PREFIX = "slides/slide-";
