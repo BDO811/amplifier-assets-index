@@ -200,6 +200,7 @@
   .choice .row { display:flex; gap:10px; flex-wrap:wrap; }
   .hidden { display:none; }
   @media (max-width:640px){ .choices{grid-template-columns:1fr;} }
+#modal:not(.hidden){display:flex}
 </style>
 <div class="wrap">
   <div class="topbar"><svg class="brandmark" id="Layer_1" xmlns="http://www.w3.org/2000/svg" version="1.1" viewBox="0 0 1023.3 279.4" fill="#000000">
@@ -216,70 +217,61 @@
   <path d="M826.2,96.8h41.4c5.6,0,10.1-4.5,10.1-10.2s-4.5-10.2-10.1-10.2h-41.4c-5.6,0-10.1,4.5-10.1,10.2s4.5,10.2,10.1,10.2Z"></path>
   <path d="M944.8,120.7h-.7c-.7,0-1.1-.3-1.1-1v-2.3h2c.8,0,1.3.4,1.2,1.4v1.6s0,0,0,0c0,1.2,1,1.7,2,1.7s2-.8,2-2.1v-1.3h-1.1v1.5c0,.3-.2.5-.4.5s-.4-.2-.5-.5l-.2-1.4c-.1-1.1-.6-1.6-1.9-1.8v-.2c1.7-.4,2.4-1.3,2.4-2.4s-1.4-2.5-3.3-2.5h-5.9v1.3h.8c.7,0,1,.3,1,1v5.5c0,.7-.4,1-1,1h-.8v1.3h5.5v-1.3ZM942.9,113h1.9c.9,0,1.5.7,1.5,1.6h0c0,1-.6,1.7-1.5,1.7h-1.9v-3.3Z"></path>
   <path d="M944.4,126.2c5.3,0,9.4-4.1,9.4-9.3s-4.1-9.3-9.4-9.3-9.4,4.1-9.4,9.3,4.1,9.3,9.4,9.3ZM944.4,108.7c4.5,0,8.1,3.5,8.1,8.2s-3.6,8.2-8.1,8.2-8.1-3.5-8.1-8.2,3.6-8.2,8.1-8.2Z"></path>
-</svg><span class="confidential">Confidential &middot; Password Protected</span></div>
-
-  <div id="gate" class="gate">
-    <p class="eyebrow">Amplifier Health &middot; Investor Materials</p>
-    <h1 class="hero" style="font-size:22pt">Enter password to continue</h1>
-    <form id="form"><input id="pw" type="password" placeholder="Password" autocomplete="current-password" autofocus><button type="submit">Unlock</button><p id="err"></p></form>
+</svg><span class="confidential">Confidential</span></div>
+  <p class="eyebrow">Amplifier Health &middot; Investor Materials</p>
+  <h1 class="hero">Better health. One voice at a time.</h1>
+  <p class="lede">Click through either presentation below. PDF downloads are password protected.</p>
+  <div class="download-row">
+    <button class="btn" id="tab-investor" data-deck="investor">Investor Presentation (39)</button>
+    <button class="btn alt" id="tab-product" data-deck="product">Product Deck (16)</button>
+    <button class="btn alt" id="dl">Download PDF &#128274;</button>
   </div>
+  <hr class="rule" />
+  <div class="viewer"><div class="stage" id="stage">
+    <button class="nav-btn" id="prev-btn" aria-label="Previous slide">&#8249;</button>
+    <img id="slide-img" alt="Slide">
+    <button class="nav-btn" id="next-btn" aria-label="Next slide">&#8250;</button></div>
+    <div class="viewer-foot"><span id="slide-counter"></span><span class="hint">Use &#8592; / &#8594; or swipe to navigate</span></div></div>
 
-  <div id="choose" class="hidden">
-    <p class="eyebrow">Amplifier Health &middot; Investor Materials</p>
-    <h1 class="hero">Choose a presentation.</h1>
-    <p class="lede">Two decks are available. View either one on this page, or download the full PDF.</p>
-    <div class="choices">
-      <div class="choice"><h2>Investor Presentation</h2><p>The full 39-page company presentation: the paradigm shift, the acoustic model, validated conditions, and wellness metrics.</p>
-        <div class="row"><button class="btn" data-view="investor" data-n="39">View</button><button class="btn alt" data-dl="investor" data-name="Amplifier-Health-Investor-Presentation.pdf">Download PDF</button></div></div>
-      <div class="choice"><h2>Product Deck</h2><p>The 16-slide product pitch: the thesis, the acoustic model, validated conditions, and wellness metrics.</p>
-        <div class="row"><button class="btn" data-view="product" data-n="16">View</button><button class="btn alt" data-dl="product" data-name="Amplifier-Health-Product-Deck.pdf">Download PDF</button></div></div>
-    </div>
-  </div>
-
-  <div id="viewerwrap" class="hidden">
-    <div class="download-row">
-      <button class="btn alt" id="back">&#8592; Choose another deck</button>
-      <button class="btn" id="dl2">Download PDF</button>
-    </div>
-    <div class="viewer"><div class="stage" id="stage">
-      <button class="nav-btn" id="prev-btn" aria-label="Previous slide">&#8249;</button>
-      <img id="slide-img" alt="Slide">
-      <button class="nav-btn" id="next-btn" aria-label="Next slide">&#8250;</button></div>
-      <div class="viewer-foot"><span id="slide-counter"></span><span class="hint">Use &#8592; / &#8594; or swipe to navigate</span></div></div>
-  </div>
+  <div id="modal" class="hidden" style="position:fixed;inset:0;background:rgba(0,0,0,.55);align-items:center;justify-content:center;padding:20px">
+    <form id="form" class="gate" style="background:var(--paper);padding:24px;margin:0;border:2px solid var(--ink);width:100%">
+      <p class="eyebrow">Download PDF</p><input id="pw" type="password" placeholder="Password" autocomplete="current-password">
+      <div style="display:flex;gap:10px"><button type="submit">Download</button><button type="button" id="cancel" class="alt" style="background:transparent;color:var(--ink);border:2px solid var(--ink)">Cancel</button></div><p id="err"></p>
+    </form></div>
 
   <footer class="page-footer"><span>Amplifier Health &middot; Confidential</span><span>assets.amplifierhealth.com/investor-deck</span></footer>
 </div>
 <script src="salt.js"></script>
 <script>
 (function(){
-  var $=function(i){return document.getElementById(i)}, key=null, cur=null, slides=[], idx=0;
+  var $=function(i){return document.getElementById(i)};
+  var D={investor:{n:39,dir:'slides/',pdf:'investor.pdf.bin',name:'Amplifier-Health-Investor-Presentation.pdf'},
+         product:{n:16,dir:'slides-product/',pdf:'product.pdf.bin',name:'Amplifier-Health-Product-Deck.pdf'}};
+  var cur='investor', idx=0, loaded={};
+  function pad(n){return n<10?'0'+n:''+n}
+  function url(d,i){return D[d].dir+'slide-'+pad(i+1)+'.jpg'}
+  function preload(d){if(loaded[d])return;loaded[d]=1;for(var i=0;i<D[d].n;i++){new Image().src=url(d,i)}}
+  function show(i){var n=D[cur].n;idx=Math.max(0,Math.min(n-1,i));$('slide-img').src=url(cur,idx);$('slide-img').alt='Slide '+(idx+1)+' of '+n;
+    $('slide-counter').textContent=(idx+1)+' / '+n;$('prev-btn').classList.toggle('is-disabled',idx===0);$('next-btn').classList.toggle('is-disabled',idx===n-1)}
+  function pick(d){cur=d;['investor','product'].forEach(function(k){$('tab-'+k).classList.toggle('alt',k!==d)});preload(d);show(0)}
+  document.querySelectorAll('[data-deck]').forEach(function(b){b.addEventListener('click',function(){pick(b.dataset.deck)})});
+  $('prev-btn').addEventListener('click',function(){show(idx-1)});$('next-btn').addEventListener('click',function(){show(idx+1)});
+  document.addEventListener('keydown',function(e){if(!$('modal').classList.contains('hidden'))return;if(e.key==='ArrowLeft')show(idx-1);if(e.key==='ArrowRight')show(idx+1)});
+  var tx=null;$('stage').addEventListener('touchstart',function(e){tx=e.changedTouches[0].clientX},{passive:true});
+  $('stage').addEventListener('touchend',function(e){if(tx===null)return;var d=e.changedTouches[0].clientX-tx;if(d>40)show(idx-1);else if(d<-40)show(idx+1);tx=null},{passive:true});
   function b64(s){return Uint8Array.from(atob(s),function(c){return c.charCodeAt(0)})}
   async function derive(pw){var m=await crypto.subtle.importKey('raw',new TextEncoder().encode(pw),'PBKDF2',false,['deriveKey']);
     return crypto.subtle.deriveKey({name:'PBKDF2',salt:b64(window.DECK_SALT),iterations:250000,hash:'SHA-256'},m,{name:'AES-GCM',length:256},false,['decrypt'])}
-  async function get(path){var r=await fetch('enc/'+path); if(!r.ok) throw new Error('fetch'); var b=new Uint8Array(await r.arrayBuffer());
+  async function get(key,p){var r=await fetch('enc/'+p);if(!r.ok)throw new Error('fetch');var b=new Uint8Array(await r.arrayBuffer());
     return crypto.subtle.decrypt({name:'AES-GCM',iv:b.slice(0,12)},key,b.slice(12))}
-  async function unlock(pw){var k=await derive(pw); key=k; try{await get('check.bin')}catch(e){key=null;throw e}
-    try{sessionStorage.setItem('ah_dk',pw)}catch(e){} $('gate').classList.add('hidden'); $('choose').classList.remove('hidden')}
-  $('form').addEventListener('submit',async function(e){e.preventDefault();$('err').textContent='';
-    try{await unlock($('pw').value)}catch(x){$('err').textContent='Incorrect password.';$('pw').select()}});
-  function pad(n){return n<10?'0'+n:''+n}
-  async function view(name,n){cur=name;$('choose').classList.add('hidden');$('viewerwrap').classList.remove('hidden');$('slide-counter').textContent='Loading…';
-    slides=await Promise.all(Array.from({length:n},function(_,i){return get(name+'/slide-'+pad(i+1)+'.jpg.bin').then(function(b){return URL.createObjectURL(new Blob([b],{type:'image/jpeg'}))})}));
-    show(0)}
-  function show(i){idx=Math.max(0,Math.min(slides.length-1,i));$('slide-img').src=slides[idx];$('slide-counter').textContent=(idx+1)+' / '+slides.length;
-    $('prev-btn').classList.toggle('is-disabled',idx===0);$('next-btn').classList.toggle('is-disabled',idx===slides.length-1)}
-  async function dl(name,fname){var b=await get(name+'.pdf.bin');var u=URL.createObjectURL(new Blob([b],{type:'application/pdf'}));
-    var a=document.createElement('a');a.href=u;a.download=fname;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u)},60000)}
-  var names={investor:'Amplifier-Health-Investor-Presentation.pdf',product:'Amplifier-Health-Product-Deck.pdf'};
-  document.querySelectorAll('[data-view]').forEach(function(b){b.addEventListener('click',function(){view(b.dataset.view,+b.dataset.n)})});
-  document.querySelectorAll('[data-dl]').forEach(function(b){b.addEventListener('click',function(){b.textContent='Preparing…';dl(b.dataset.dl,b.dataset.name).then(function(){b.textContent='Download PDF'})})});
-  $('dl2').addEventListener('click',function(){dl(cur,names[cur])});
-  $('back').addEventListener('click',function(){$('viewerwrap').classList.add('hidden');$('choose').classList.remove('hidden')});
-  $('prev-btn').addEventListener('click',function(){show(idx-1)});$('next-btn').addEventListener('click',function(){show(idx+1)});
-  document.addEventListener('keydown',function(e){if(!slides.length||$('viewerwrap').classList.contains('hidden'))return;if(e.key==='ArrowLeft')show(idx-1);if(e.key==='ArrowRight')show(idx+1)});
-  var tx=null;$('stage').addEventListener('touchstart',function(e){tx=e.changedTouches[0].clientX},{passive:true});
-  $('stage').addEventListener('touchend',function(e){if(tx===null)return;var d=e.changedTouches[0].clientX-tx;if(d>40)show(idx-1);else if(d<-40)show(idx+1);tx=null},{passive:true});
-  try{var s=sessionStorage.getItem('ah_dk'); if(s) unlock(s).catch(function(){})}catch(e){}
+  $('dl').addEventListener('click',function(){$('err').textContent='';$('pw').value='';$('modal').classList.remove('hidden');$('pw').focus()});
+  $('cancel').addEventListener('click',function(){$('modal').classList.add('hidden')});
+  $('form').addEventListener('submit',async function(e){e.preventDefault();$('err').textContent='';var key;
+    try{key=await derive($('pw').value);await get(key,'check.bin')}catch(x){$('err').textContent='Incorrect password.';return}
+    $('err').textContent='Preparing download…';
+    try{var b=await get(key,D[cur].pdf);var u=URL.createObjectURL(new Blob([b],{type:'application/pdf'}));var a=document.createElement('a');a.href=u;a.download=D[cur].name;
+      document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u)},60000);$('modal').classList.add('hidden')}
+    catch(x){$('err').textContent='Download failed. Try again.'}});
+  pick('investor');preload('product');
 })();
 </script>
